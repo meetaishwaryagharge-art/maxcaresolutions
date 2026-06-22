@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | Maxcare Solutions - Pest Control & Deep Cleaning Experts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0d1a12;
+      --forest:   #1a5c38;
+      --leaf:     #2e8b57;
+      --mint:     #5bbf8a;
+      --amber:    #f0a500;
+      --cream:    #f8f5ef;
+      --fog:      #f0ede8;
+      --muted:    #6b7872;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display { font-family: 'Syne', sans-serif; }
+
+    /* ─── TOP BAR ─── */
+    .topbar {
+      background: var(--ink);
+      color: #9db8a7;
+      font-size: 11px;
+      letter-spacing: .04em;
+      padding: 8px 24px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: var(--amber); text-decoration: none; }
+    .topbar-left { display: flex; gap: 20px; align-items: center; }
+    .topbar-right { display: flex; gap: 16px; align-items: center; }
+    .badge-iso {
+      background: var(--forest);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: .06em;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e8e4de;
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .logo span { color: var(--forest); }
+    .logo small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background .18s, color .18s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { background: var(--fog); color: var(--forest); }
+
+    /* Dropdown Component */
+    .drop-wrap { position: relative; }
+    .drop-btn {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 13px; font-weight: 500;
+      color: var(--ink);
+      background: none; border: none; cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background .18s, color .18s;
+    }
+    .drop-btn:hover { background: var(--fog); color: var(--forest); }
+    .drop-btn i { font-size: 9px; transition: transform .2s; }
+    .drop-wrap:hover .drop-btn i { transform: rotate(180deg); }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--white);
+      border: 1px solid #e8e4de;
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.12);
+      min-width: 240px;
+      padding: 8px;
+      z-index: 200;
+    }
+    .drop-wrap:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #3d4d44;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background .15s, color .15s;
+    }
+    .dropdown a:hover { background: var(--fog); color: var(--forest); }
+
+    .header-cta {
+      background: var(--forest);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .18s, transform .12s;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--leaf); transform: translateY(-1px); }
+
+    /* Mobile Menu Drawer Layout */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    #mobile-nav {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid #e8e4de;
+      padding: 16px 24px 24px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    #mobile-nav.open { display: block; }
+    .mobile-link {
+      display: block;
+      padding: 11px 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+    }
+    .mobile-link:hover { color: var(--forest); }
+    .mobile-sub {
+      padding: 6px 0 6px 16px;
+      display: none;
+    }
+    .mobile-sub.open { display: block; }
+    .mobile-sub a {
+      display: block;
+      padding: 7px 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .mobile-sub a:hover { color: var(--forest); }
+    .mobile-toggle-btn {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      background: none; border: none; border-bottom: 1px solid #eee;
+      padding: 11px 0; font-size: 15px; font-weight: 500; color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* ─── SUBPAGE BREADCRUMB HERO ─── */
+    .sub-hero {
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .sub-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: .08;
+    }
+    .sub-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .sub-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: #a0b8a8;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .breadcrumb a { color: var(--amber); text-decoration: none; font-weight: 600; }
+    .breadcrumb span { color: var(--white); }
+
+    /* ─── SECTION DEFAULTS ─── */
+    .section { padding: 96px 24px; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .section-accent {
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: var(--amber);
+      border-radius: 4px;
+      margin: 16px 0 20px;
+    }
+    .section-body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    /* ─── INTERACTIVE CATEGORY CARDS GRID ─── */
+    .services-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+    }
+    .category-card {
+      background: var(--white);
+      border: 1.5px solid #e8e4de;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.03);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(26,92,56,.08);
+      border-color: var(--mint);
+    }
+    .category-img-wrap {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .category-card:hover .category-img { transform: scale(1.04); }
+    .category-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .category-content { padding: 28px; }
+    .category-content h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+    .category-content p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 24px; }
+    
+    .item-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+    }
+    .item-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 6px 0;
+      color: #3d4d44;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color .15s, padding-left .15s;
+    }
+    .item-link-row:hover { color: var(--forest); padding-left: 4px; }
+    .item-link-row span { display: flex; align-items: center; gap: 8px; }
+    .item-link-row span i { color: var(--mint); font-size: 11px; }
+    .item-link-row .arrow-ico { color: var(--muted); font-size: 12px; transition: transform .15s; }
+    .item-link-row:hover .arrow-ico { color: var(--forest); transform: translateX(3px); }
+
+    /* ─── DENSE GRID MATRIX SERVICES ─── */
+    .matrix-bg { background: var(--cream); }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .matrix-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1.5px solid #e8e4de;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .matrix-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(26,92,56,.08);
+      border-color: var(--mint);
+    }
+    .matrix-card .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(26,92,56,.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest);
+      font-size: 18px;
+    }
+    .matrix-card h3 { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .matrix-card p { font-size: 12.5px; color: var(--muted); line-height: 1.7; flex: 1; }
+    .matrix-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 600; color: var(--forest); border-top: 1px solid #f2eee6; padding-top: 12px; margin-top: 4px;
+    }
+
+    /* ─── FAQ + CALLBACK ─── */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 72px;
+      align-items: start;
+    }
+    .faq-label { color: var(--forest); }
+    .accordion { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .acc-item {
+      border: 1.5px solid #e8e4de;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .18s;
+    }
+    .acc-item.open { border-color: var(--mint); }
+    .acc-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--white);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      gap: 12px;
+    }
+    .acc-btn i { font-size: 11px; color: var(--forest); transition: transform .25s; flex-shrink: 0; }
+    .acc-item.open .acc-btn i { transform: rotate(180deg); }
+    .acc-body {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+      background: var(--white);
+    }
+    .acc-item.open .acc-body { display: block; }
+
+    /* callback card */
+    .callback-card {
+      background: var(--white);
+      border: 1.5px solid #e8e4de;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.07);
+      position: sticky;
+      top: 90px;
+    }
+    .callback-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .callback-card > p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eee;
+    }
+    .form-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field-group { margin-bottom: 14px; }
+    .form-field {
+      width: 100%;
+      border: 1.5px solid #e2ddd7;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      transition: border-color .18s;
+      outline: none;
+    }
+    .form-field:focus { border-color: var(--forest); }
+    .two-col-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .submit-btn {
+      width: 100%;
+      background: var(--amber);
+      color: var(--ink);
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: background .18s;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { background: #fbb800; }
+
+    /* ─── TRUST BAR ─── */
+    .trustbar {
+      background: var(--forest);
+      padding: 18px 24px;
+    }
+    .trustbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .trust-item i { color: var(--amber); font-size: 16px; }
+
+    /* ─── SEO FOOTER CONTENT ─── */
+    .seo-strip {
+      background: var(--fog);
+      border-top: 1px solid #e0dbd4;
+      border-bottom: 1px solid #e0dbd4;
+      padding: 48px 24px;
+      font-size: 12px;
+      color: #6b7872;
+      line-height: 1.8;
+    }
+    .seo-inner { max-width: 1280px; margin: 0 auto; }
+    .seo-inner h3 { font-size: 13px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+    .seo-inner h4 { font-size: 12px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .07em; margin: 20px 0 6px; }
+    .seo-inner p { margin-bottom: 10px; }
+    .location-tags { font-size: 11px; color: #9ba8a0; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: #7a9484;
+      padding: 72px 24px 32px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr 1.8fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .footer-logo span { color: var(--mint); }
+    .footer-about { font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a9484;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background .18s, color .18s;
+    }
+    .social-btn:hover { background: var(--forest); color: var(--white); }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a {
+      font-size: 13px;
+      color: #7a9484;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .contact-item i { color: var(--forest); width: 16px; margin-top: 2px; flex-shrink: 0; }
+    .contact-item a { color: var(--amber); text-decoration: none; }
+    .contact-item a:hover { color: #fbb800; }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+    .cert-tags { display: flex; gap: 16px; flex-wrap: wrap; }
+    .cert-tag {
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #506858;
+    }
+
+    /* ─── RESPONSIVE OVERRIDES ─── */
+    @media (max-width: 1100px) {
+      .services-showcase { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .matrix-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .faq-grid { grid-template-columns: 1fr; gap: 48px; }
+      nav, .header-cta { display: none; }
+      .hamburger { display: block; }
+    }
+    @media (max-width: 768px) {
+      .services-showcase, .matrix-grid { grid-template-columns: 1fr; }
+      .trustbar-inner { gap: 16px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR[cite: 11] -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="badge-iso"><i class="fas fa-certificate"></i> ISO 9001:2015 Certified</span>
+        <span><i class="fas fa-map-marker-alt" style="color:var(--amber)"></i> Mumbai · Navi Mumbai · Thane</span>
+      </div>
+      <div class="topbar-right">
+        <span>Mon–Sat 8AM–8PM</span>
+        <a href="tel:+919152526262"><i class="fas fa-phone-alt"></i> +91 91525 26262</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER[cite: 11] -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        MAXCARE <span>SOLUTIONS</span>
+        <small>Pest Control &amp; Cleaning Expert</small>
+      </a>
+      <nav>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <div class="drop-wrap">
+          <button class="drop-btn active">Our Services <i class="fas fa-chevron-down"></i></button>
+          <div class="dropdown">
+            <a href="#pest-control">Pest Control Services</a>
+            <a href="#cleaning-services">Cleaning Services</a>
+            <a href="#bird-protection">Bird Protection</a>
+            <a href="#commercial-solutions">Commercial Pest Management</a>
+          </div>
+        </div>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="#callback" class="header-cta">Book Free Visit</a>
+      <button class="hamburger" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <!-- Mobile Navigation Menu Drawer Layout[cite: 11] -->
+    <div id="mobile-nav">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <button class="mobile-toggle-btn" onclick="toggleSub('msub-pest')">Our Services Categories <i class="fas fa-chevron-down"></i></button>
+      <div class="mobile-sub" id="msub-pest">
+        <a href="#pest-control">Pest Control Services</a>
+        <a href="#cleaning-services">Cleaning Services</a>
+        <a href="#bird-protection">Bird Protection & Grills</a>
+        <a href="#commercial-solutions">Commercial Management</a>
+      </div>
+      <a href="contact.html" class="mobile-link">Contact</a>
+      <a href="#callback" class="mobile-link" style="color:var(--forest);font-weight:700">Book Free Visit →</a>
+    </div>
+  </header>
+
+  <!-- SUBPAGE BREADCRUMB HERO -->
+  <section class="sub-hero">
+    <div class="sub-hero-bg"></div>
+    <div class="sub-hero-inner">
+      <h1>Our Professional Services</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> &nbsp;·&nbsp; <span>Services Matrix</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR[cite: 11] -->
+  <div class="trustbar">
+    <div class="trustbar-inner">
+      <div class="trust-item"><i class="fas fa-certificate"></i> ISO 9001:2015 Certified</div>
+      <div class="trust-item"><i class="fas fa-leaf"></i> 100% Eco-Friendly Chemicals</div>
+      <div class="trust-item"><i class="fas fa-clock"></i> Same-Day Emergency Service</div>
+      <div class="trust-item"><i class="fas fa-redo"></i> Free Re-Treatment Guarantee</div>
+      <div class="trust-item"><i class="fas fa-shield-alt"></i> Govt-Approved Products</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INTERACTIVE CATEGORIES SHOWCASE -->
+  <section class="section" id="pest-control">
+    <div class="section-inner">
+      <div>
+        <span class="section-label">Core Specializations</span>
+        <h2 class="section-heading">Displaying All Services In Detail</h2>
+        <span class="section-accent"></span>
+        <p class="section-body">Explore our complete dynamic structural treatments, high-pressure sanitizations, and balcony safety installations built across Western India[cite: 11].</p>
+      </div>
+
+      <div class="services-showcase">
+        <!-- Category: Pest Control -->
+        <div class="category-card">
+          <div class="category-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581785149601-5b7f3693fb45?auto=format&fit=crop&w=600&q=80" alt="Pest Control" class="category-img">
+            <span class="category-tag">Eco-Safe Protocol</span>
+          </div>
+          <div class="category-content">
+            <h3>Pest Control Services</h3>
+            <p>Odorless, government-verified herbal configurations targeting resilient colonies safely without vacating constraints[cite: 11].</p>
+            <div class="item-links">
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Termite Control Plan</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Cockroach Gel Eradication</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Bed Bug Thermal Spray</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Rodent &amp; Mice Mitigation</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Mosquito Source Elimination</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Cleaning Services -->
+        <div class="category-card" id="cleaning-services">
+          <div class="category-img-wrap">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" alt="Cleaning Services" class="category-img">
+            <span class="category-tag">Sanitation Run</span>
+          </div>
+          <div class="category-content">
+            <h3>Advanced Deep Cleaning</h3>
+            <p>High-pressure mechanical dust extraction, hot water extraction shampooing, and chemical sanitizations for pristine spaces[cite: 12].</p>
+            <div class="item-links">
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Deep Home Structural Polishing</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Kitchen Grease De-scaling</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Mattress Allergen Extraction</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Corporate Office Deep Washing</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Bird Protection & Netting -->
+        <div class="category-card" id="bird-protection">
+          <div class="category-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Bird Protection" class="category-img">
+            <span class="category-tag">Balcony Protection</span>
+          </div>
+          <div class="category-content">
+            <h3>Bird Protection &amp; Grills</h3>
+            <p>Heavy-duty architectural cable wire installations providing absolute pet safety and bird blocks without caging your views[cite: 11].</p>
+            <div class="item-links">
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> HDPE UV-Stabilized Bird Netting</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+                <a href="#matrix-section" class="item-link-row"><span><i class="fas fa-circle"></i> Stainless Steel Invisible Safety Grills</span><i class="fas fa-chevron-right arrow-ico"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DENSE DETAILED SERVICES MATRIX -->
+  <section class="section matrix-bg" id="matrix-section">
+    <div class="section-inner">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto 56px;">
+        <span class="section-label">Technical Breakdowns</span>
+        <h2 class="section-heading">Detailed Service Profiles</h2>
+        <span class="section-accent" style="margin: 16px auto 16px;"></span>
+        <p class="section-body" style="margin: 0 auto;">Review technical specifications, custom deployment guarantees, and written warranties standard across our main service lines[cite: 11].</p>
+      </div>
+
+      <div class="matrix-grid">
+        <!-- Card 1 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-gavel"></i></div>
+          <h3>Termite Control Plan</h3>
+          <p>Utilizes our specialized drill-fill-seal subterranean defense grid to safeguard wooden fixtures from foundational hazards[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-history"></i> 5-Year Written Warranty</span></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-bug"></i></div>
+          <h3>Cockroach Gel Eradication</h3>
+          <p>Odorless targeted application of advanced botanical gel bait matrices across heavy food zones with zero workspace disruption[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-leaf"></i> 100% Odorless &amp; Safe</span></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-bed"></i></div>
+          <h3>Bed Bug Thermal Spray</h3>
+          <p>Double-coat advanced chemical runs completely extracting nesting vectors from hidden mattress seams and structural frames[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-crosshairs"></i> Complete Extermination</span></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-shield-virus"></i></div>
+          <h3>Rodent Management</h3>
+          <p>Clean lockable bait boxes and heavy physical guard installations blocking critical structural service conduits securely[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-lock"></i> Secured Bait Grids</span></div>
+        </div>
+        <!-- Card 5 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-cloud"></i></div>
+          <h3>Mosquito Control</h3>
+          <p>Combines safe low-chemical spatial fogging parameters with rigorous larvicidal controls at standard stagnant breeding locations[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-virus-slash"></i> Larvae Suppression</span></div>
+        </div>
+        <!-- Card 6 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-couch"></i></div>
+          <h3>Deep Home Cleaning</h3>
+          <p>Intensive floor polishing, ceiling dust extraction, glass scrubbing, and complete home asset deep vacuum detailing runs[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-broom"></i> Deep Restoration</span></div>
+        </div>
+        <!-- Card 7 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-dove"></i></div>
+          <h3>HDPE Bird Netting</h3>
+          <p>UV-stabilized, high-density non-obstructive nets locked tightly onto stainless hooks to safely block pigeons from balconies[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-check"></i> Weatherproof Grid</span></div>
+        </div>
+        <!-- Card 8 -->
+        <div class="matrix-card">
+          <div class="icon-box"><i class="fas fa-bars-staggered"></i></div>
+          <h3>Invisible Safety Grills</h3>
+          <p>Sleek, marine-grade high-tensile 316 steel cable installations rendering open balcony protection with absolute clarity[cite: 12].</p>
+          <div class="matrix-foot"><span><i class="fas fa-eye"></i> Clear Sightlines</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: B2B COMMERCIAL PROTECTION MODULE -->
+  <section class="section sectors-bg" id="commercial-solutions">
+    <div class="section-inner">
+      <div style="text-align:center; max-width:600px; margin:0 auto;">
+        <span class="section-label" style="color:var(--amber)">B2B Protection Matrix</span>
+        <h2 class="section-heading sectors-heading">Commercial Pest Management</h2>
+        <span class="section-accent" style="margin:16px auto 16px"></span>
+        <p class="section-body sectors-body" style="margin:0 auto">Customized Integrated Pest Management (IPM) systems tailored to support zero-compromise FDA, safety, and operational hygiene audits[cite: 12].</p>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-card"><i class="fas fa-industry"></i><h4>Manufacturing &amp; Logistics</h4><p>Protect large industrial floors and tracking supply lanes from vector contamination hazards efficiently[cite: 11].</p></div>
+        <div class="sector-card"><i class="fas fa-utensils"></i><h4>Hotels &amp; Food Services</h4><p>Discreet, clean nocturnal treatments maintaining high-standard commercial safety licenses and food certifications[cite: 11].</p></div>
+        <div class="sector-card"><i class="fas fa-flask"></i><h4>Pharmaceutical Plants</h4><p>FDA-compliant, highly audited chemical isolation routines engineered safely for clean rooms and research hubs[cite: 11].</p></div>
+        <div class="sector-card"><i class="fas fa-laptop-code"></i><h4>IT Parks &amp; Workspaces</h4><p>Low-moisture application layouts protecting sensitive electronic network frameworks with zero runtime delays[cite: 11].</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FAQ + CALLBACK COMPONENT LINKED FRAME[cite: 11] -->
+  <section class="section" id="callback">
+    <div class="section-inner">
+      <div class="faq-grid">
+        <div>
+          <span class="section-label faq-label">Clear Information</span>
+          <h2 class="section-heading">Questions People Ask Before Booking</h2>
+          <span class="section-accent"></span>
+
+          <div class="accordion">
+            <div class="acc-item open">
+              <button class="acc-btn" onclick="toggleAcc(this)">
+                Are your treatments safe for children and pets? <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="acc-body">Yes. We use eco-friendly, government-approved herbal products that are thoroughly tested to be safe for children, pets, and the environment. Our team advises a brief 2–3 hour vacate period for optimal results.</div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggleAcc(this)">
+                How often should pest control be scheduled? <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="acc-body">We recommend quarterly treatments for sustained protection. However, frequency depends on your infestation history, property size, and surroundings — our technician provides a tailored plan on the free inspection visit.</div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggleAcc(this)">
+                Do you offer same-day or emergency service? <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="acc-body">Yes. For severe infestations and structural emergencies, we dispatch the same day when our schedule permits. Call +91 91525 26262 to check immediate availability.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Callback Form Component Framework[cite: 11] -->
+        <div class="callback-card">
+          <h3>Request a Callback</h3>
+          <p>Our routing engineer calls you within 30 minutes to discuss your pest situation and schedule a free site visit.</p>
+
+          <div class="field-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" class="form-field" placeholder="Full Name" style="margin:0" />
+          </div>
+          <div class="field-group">
+            <label class="form-label">Mobile Number *</label>
+            <input type="tel" class="form-field" placeholder="+91 00000 00000" style="margin:0" />
+          </div>
+          <div class="two-col-fields" style="margin-bottom:14px">
+            <div class="field-group" style="margin:0">
+              <label class="form-label">Service *</label>
+              <select class="form-field" style="margin:0">
+                <option>General Pest Control</option>
+                <option>Cockroach Treatment</option>
+                <option>Termite Treatment</option>
+                <option>Bed Bug Removal</option>
+                <option>Bird Netting</option>
+                <option>Home Cleaning</option>
+                <option>Invisible Grill</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin:0">
+              <label class="form-label">Area (Sq.Ft.) *</label>
+              <input type="number" class="form-field" placeholder="e.g. 750" style="margin:0" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="form-label">Additional Details</label>
+            <textarea class="form-field" rows="3" placeholder="Describe your pest issue or specific concerns..." style="margin:0;resize:none"></textarea>
+          </div>
+          <button class="submit-btn">Book My Free Inspection</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO STRIP FOOTER LAYER[cite: 11] -->
+  <div class="seo-strip">
+    <div class="seo-inner">
+      <h3>Pest Control Services in Mumbai — Safe &amp; Eco-Friendly Solutions</h3>
+      <p>Max Care Solutions Pvt. Ltd. provides professional pest control in Mumbai, Thane, and Navi Mumbai. As an ISO-certified company using government-verified, eco-friendly methods, we eliminate termites, cockroaches, bed bugs, rodents, mosquitoes, and more. Trusted by over 120,000 satisfied customers across Maharashtra.</p>
+      <h4>Why Choose Max Care Solutions?</h4>
+      <p>✅ 100% Safe &amp; Eco-Friendly · ✅ ISO Certified Professionals · ✅ Affordable Pricing, Guaranteed Results · ✅ 22+ Years of Expertise · ✅ Same-Day Emergency Service Available</p>
+      <h4>Service Coverage Areas</h4>
+      <p class="location-tags">Pest Control Dahisar · Andheri · Bandra · Borivali · Dadar · Goregaon · Kandivali · Malad · Santacruz · Thane · Navi Mumbai · Mira Road · Vasai · Virar · Ghatkopar · Powai · Juhu · Matunga · Kurla · Mulund · Jogeshwari · Vile Parle · Khar · Lokhandwala · Versova · Matunga · Shivaji Park · Commercial Pest Control Mumbai · Office Pest Control · Industrial Pest Management · Residential Pest Control Mumbai</p>
+    </div>
+  </div>
+
+  <!-- CORE FOOTER COMPONENT[cite: 11] -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-logo">MAXCARE <span>SOLUTIONS</span></span>
+        <p class="footer-about">Professional pest control, deep cleaning, and invisible safety netting across Mumbai, Thane, and Navi Mumbai. ISO-certified, government-verified, and trusted by over 120,000 customers since 2002.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#commercial-solutions">Commercial Pest Solutions</a></li>
+          <li><a href="#">Insights &amp; Blog</a></li>
+          <li><a href="contact.html">Contact Desk</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#matrix-section">General Pest Control</a></li>
+          <li><a href="#matrix-section">Cockroach Treatment</a></li>
+          <li><a href="#matrix-section">Termite Control</a></li>
+          <li><a href="#matrix-section">Bed Bug Removal</a></li>
+          <li><a href="#matrix-section">Rat Guard Installation</a></li>
+          <li><a href="#matrix-section">Bird Netting</a></li>
+          <li><a href="#matrix-section">Pre-Construction Termite</a></li>
+          <li><a href="#matrix-section">Deep Home Cleaning</a></li>
+          <li><a href="#matrix-section">Invisible Grill</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>106, Orchid Plaza, S.V. Road, Near Ravindra Hotel, Dahisar East, Mumbai – 400068</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <span>
+            <a href="tel:+918655552444">+91 86555 52444</a><br>
+            <a href="tel:+919152526262">+91 91525 26262</a>
+          </span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>
+            <a href="mailto:info@maxcareofindia.in">info@maxcareofindia.in</a><br>
+            <a href="mailto:sales@maxcareofindia.in">sales@maxcareofindia.in</a>
+          </span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Monday – Saturday: 8:00 AM – 8:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Max Care Solutions Pvt. Ltd. All Rights Reserved.</span>
+      <div class="cert-tags">
+        <span class="cert-tag">Govt of Maharashtra Approved</span>
+        <span class="cert-tag">ISO 9001:2015</span>
+        <span class="cert-tag">PCAI Member</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle[cite: 11]
+    function toggleMobile() {
+      const nav = document.getElementById('mobile-nav');
+      nav.classList.toggle('open');
+    }
+    // Mobile sub-menu toggle[cite: 11]
+    function toggleSub(id) {
+      const sub = document.getElementById(id);
+      sub.classList.toggle('open');
+    }
+    // FAQ accordion[cite: 11]
+    function toggleAcc(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
